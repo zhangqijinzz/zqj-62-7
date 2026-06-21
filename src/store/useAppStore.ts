@@ -19,6 +19,7 @@ interface AppState {
   identityCards: IdentityCard[]
   setProfile: (profile: UserProfile) => void
   addArchive: (archive: StreetArchive) => void
+  updateArchive: (id: string, updates: Partial<StreetArchive>) => void
   removeArchive: (id: string) => void
   addMovingRecord: (record: MovingRecord) => void
   setCurrentPackingItems: (items: PackedItem[]) => void
@@ -41,6 +42,12 @@ export const useAppStore = create<AppState>()(
       setProfile: (profile) => set({ profile }),
       addArchive: (archive) =>
         set((state) => ({ archives: [archive, ...state.archives] })),
+      updateArchive: (id, updates) =>
+        set((state) => ({
+          archives: state.archives.map((a) =>
+            a.id === id ? { ...a, ...updates } : a,
+          ),
+        })),
       removeArchive: (id) =>
         set((state) => ({ archives: state.archives.filter((a) => a.id !== id) })),
       addMovingRecord: (record) =>

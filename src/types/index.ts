@@ -1,5 +1,7 @@
 export type StreetCategory = '招牌' | '涂鸦' | '小广告' | '方言标语' | '其他'
 
+export type SourceType = 'ai' | 'manual'
+
 export interface StreetElement {
   id: string
   category: StreetCategory
@@ -8,14 +10,26 @@ export interface StreetElement {
   templateStory: string
 }
 
+export interface ArchiveElement {
+  id: string
+  label: string
+  x: number
+  y: number
+  source: SourceType
+}
+
 export interface StreetArchive {
   id: string
   imageUrl: string
   title: string
   category: StreetCategory
   story: string
-  elements: { label: string; x: number; y: number }[]
+  elements: ArchiveElement[]
+  source: SourceType
+  proofread: boolean
+  hasManualElements: boolean
   createdAt: number
+  proofreadAt?: number
 }
 
 export type ItemCategory = '家具' | '衣物' | '文具' | '玩具' | '纪念品' | '厨房用品'
